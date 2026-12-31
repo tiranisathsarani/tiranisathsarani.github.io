@@ -1,6 +1,6 @@
 # Tirani Sathsarani: portfolio
 
-Live at https://tirani97.github.io/
+Live at https://tiranisathsarani.github.io/
 
 A static site with no build step. Push to `main` and GitHub Pages publishes it.
 
