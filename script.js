@@ -27,7 +27,7 @@ const jobs = [
     ['Automation', 'Wrote automated tests with Selenium, Appium, Maven and TestNG.'],
     ['Load and API testing', 'Tested load with JMeter and APIs with Postman.'],
     ['Test planning', 'Developed and executed test plans and detailed test cases.']]]];
-$('#jobs').innerHTML = jobs.map(([co, role, when, pts], i) => `<details${i ? '' : ' open'}><summary><span>${when}</span><div><h3>${co}</h3>${role}</div></summary><ul>${pts.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul></details>`).join('');
+$('#jobs').innerHTML = jobs.map(([co, role, when, pts], i) => `<article style="--i:${i}"><header><h3>${co}</h3><span>${role}</span><span>${when}</span></header><ul>${pts.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul></article>`).join('');
 
 const posts = [
   ['2026/07/introduction-to-performance-testing', 'jmeter', 'July 2026', 'Introduction to performance testing with JMeter: can your application handle success?'],

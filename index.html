@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tirani Sathsarani, QA Engineer</title>
 <meta name="description" content="Tirani Sathsarani is an ISTQB-certified Quality Assurance Engineer in Sri Lanka working with Playwright, Selenium, Appium, Postman and JMeter.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#071a1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tirani Sathsarani, QA Engineer">
 <meta property="og:description" content="A portfolio that tests itself while you read it.">
 <meta property="og:url" content="https://tiranisathsarani.github.io/">
-<meta property="og:image" content="https://tiranisathsarani.github.io/assets/img/share.png">
+<meta property="og:image" content="https://tiranisathsarani.github.io/assets/img/share.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tiranisathsarani.github.io/">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,28 +28,44 @@
     <a href="#toolkit">Toolkit</a>
     <a href="#projects">Projects</a>
     <a href="#writing">Writing</a>
-    <a class="pill" href="#contact">Contact</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <button id="cmd" type="button" aria-haspopup="dialog">Menu <kbd>Ctrl K</kbd></button>
 </header>
 
 <main id="main">
-<section class="hero band" id="top">
-  <div class="hero-copy">
-    <h1>I find the bugs before your users do.</h1>
-    <p class="lead">I'm Tirani, an ISTQB-certified Quality Assurance Engineer at Pearson Lanka. I build automation frameworks, test APIs and load, and keep the pipelines that run it all.</p>
-    <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#hunt">Try finding a bug</a></p>
+<section class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <h1>Tirani <span>Sathsarani</span></h1>
+    <div class="hero-row">
+      <p>Quality Assurance Engineer at Pearson Lanka. I find the bugs before your users do.</p>
+      <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn line" href="#experience">See my work</a></p>
+    </div>
   </div>
-  <div class="portrait">
-    <img id="portrait" src="assets/img/tirani-portrait.webp" width="709" height="690" alt="Illustrated portrait of Tirani Sathsarani">
-    <span class="tag t1">Playwright</span><span class="tag t2">Postman</span><span class="tag t3">JMeter</span><span class="tag t4">Appium</span>
-  </div>
+  <div class="hud"><span id="hud" role="status">Sweep the field to catch 10 bugs</span><button id="release" type="button" hidden>Release more</button></div>
 </section>
 
-<section class="runner band" aria-labelledby="runner-h">
+<section class="band say-big" aria-label="Introduction"><p id="statement">I build the automation that checks every release, test the APIs beneath the interface, push systems under load, and watch how they behave once they are live.</p></section>
+
+<section class="band bento" aria-label="At a glance">
+  <div class="tile face"><img id="portrait" src="assets/img/tirani-portrait.webp" width="709" height="690" alt="Illustrated portrait of Tirani Sathsarani"></div>
+  <div class="tile teal"><b>4+</b><span>years testing web, mobile and API products</span></div>
+  <div class="tile"><b>CTFL</b><span>ISTQB Certified Tester, Foundation Level</span></div>
+  <div class="tile"><b>4 teams</b><span>from intern to QA engineer</span></div>
+  <div class="tile mint"><b>AI</b><span>Cursor and GitHub Copilot help me write test scripts faster</span></div>
+</section>
+
+<section class="runner band" id="tests-live" aria-labelledby="runner-h">
   <div class="runner-copy">
     <h2 id="runner-h">This page is testing itself</h2>
     <p>These checks are real. They ran in your browser when the page loaded. Break something on purpose and watch the suite catch it.</p>
-    <p class="actions"><button class="btn accent" id="run" type="button">Run again</button><button class="btn outline" id="inject" type="button" aria-pressed="false">Inject a bug</button></p>
+    <p class="actions"><button class="btn" id="run" type="button">Run again</button><button class="btn line" id="inject" type="button" aria-pressed="false">Inject a bug</button></p>
+    <div class="vitals" id="vitals">
+      <div class="fps"><span><b id="v-fps">–</b> frames per second, live</span><svg id="v-line" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#8fdccb" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+      <div><b id="v-dom">–</b><span>page elements</span></div>
+      <div><b id="v-req">–</b><span>files loaded</span></div>
+    </div>
   </div>
   <div class="console">
     <div class="bar"><strong>portfolio.spec.ts</strong><span id="summary" role="status">Waiting to run</span></div>
@@ -57,32 +73,15 @@
   </div>
 </section>
 
-<section class="facts band" aria-label="At a glance">
-  <div><b>4+ years</b><span>testing web, mobile and API products</span></div>
-  <div><b>4 teams</b><span>from intern to QA engineer</span></div>
-  <div><b>CTFL</b><span>ISTQB Certified Tester, Foundation Level</span></div>
-  <div><b>BEng (Hons)</b><span>Software Engineering, London Metropolitan University</span></div>
-</section>
-
-<section class="hunt band" id="hunt" aria-labelledby="hunt-h">
-  <div class="hunt-copy">
-    <h2 id="hunt-h">Five bugs are hiding in this checkout</h2>
-    <p>It's a made-up flower shop with real kinds of mistakes. Tap anything that looks wrong.</p>
-    <p class="score"><b id="found">0</b> of 5 found</p>
-    <ul id="log" aria-live="polite"><li class="empty">Your bug reports will appear here.</li></ul>
-    <button class="btn" id="reset" type="button">Start over</button>
-  </div>
-  <div class="phone" id="shop"></div>
-</section>
-
 <section class="band" id="experience" aria-labelledby="exp-h">
   <h2 id="exp-h">Experience</h2>
   <div id="jobs"></div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
 <section class="toolkit band" id="toolkit" aria-labelledby="tool-h">
   <h2 id="tool-h">Where I test, and with what</h2>
-  <p class="intro">Pick a stage of delivery to see how I cover it.</p>
   <div class="stages" id="stages" role="tablist" aria-label="Delivery stages"></div>
   <div class="stage" id="stage" role="tabpanel" tabindex="0"></div>
   <dl class="also">
@@ -92,43 +91,48 @@
   </dl>
 </section>
 
+<section class="hunt band" id="hunt" aria-labelledby="hunt-h">
+  <div class="hunt-copy">
+    <h2 id="hunt-h">Your turn. Five bugs are hiding in this checkout</h2>
+    <p>It's a made-up flower shop with real kinds of mistakes. Tap anything that looks wrong.</p>
+    <p class="score"><b id="found">0</b> of 5 found</p>
+    <ul id="log" aria-live="polite"><li class="empty">Your bug reports will appear here.</li></ul>
+    <button class="btn line" id="reset" type="button">Start over</button>
+  </div>
+  <div class="phone" id="shop"></div>
+</section>
+
 <section class="band" id="projects" aria-labelledby="proj-h">
   <h2 id="proj-h">Projects</h2>
   <div class="projects">
-    <article class="big">
-      <svg viewBox="0 0 400 200" aria-hidden="true"><path fill="#0e2a33" d="M0 0h400v200H0z"/><path fill="#1a434e" d="M0 150h400v50H0z"/><path stroke="#d3e8e6" stroke-width="5" stroke-dasharray="26 18" d="M0 176h400"/><g fill="none" stroke="#8fdccb" stroke-width="5"><path d="M262 66a34 34 0 0 1 0 48M280 48a60 60 0 0 1 0 84M298 30a86 86 0 0 1 0 120"/></g><path fill="#d3e8e6" d="M92 146v-26q2-12 16-14l22-4 20-24q6-8 18-8h38q12 0 17 9l12 23 10 4q9 3 9 13v27z"/><path fill="#0e2a33" d="m146 100 14-18q4-5 10-5h12v23zM192 77h12q7 0 10 6l9 17h-31z"/><g fill="#fff"><circle cx="126" cy="147" r="17"/><circle cx="220" cy="147" r="17"/></g><g fill="#0e2a33"><circle cx="126" cy="147" r="8"/><circle cx="220" cy="147" r="8"/></g></svg>
-      <h3>IoT accident detection system</h3>
-      <p>An Arduino-based system that gauges how severe a crash is. When it's serious, it automatically sends a message with the location to the nearest police station and a related contact.</p>
+    <article class="wide">
+      <svg class="crash" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0b5d63" d="M0 0h640v260H0z"/><path fill="#084a50" d="M0 196h640v64H0z"/><path stroke="#8fdccb" stroke-width="5" stroke-dasharray="34 24" d="M0 230h640"/><g class="waves" fill="none" stroke="#ff8f7d" stroke-width="6" stroke-linecap="round"><path d="M392 92a44 44 0 0 1 0 60"/><path d="M416 68a80 80 0 0 1 0 108"/><path d="M440 44a116 116 0 0 1 0 156"/></g><path fill="#f2f8f7" d="M168 192v-34q3-16 21-19l29-5 26-31q8-10 24-10h50q16 0 22 11l16 31 13 5q12 4 12 17v35z"/><path fill="#0b5d63" d="m239 132 18-23q5-7 13-7h16v30zM298 102h16q9 0 13 8l12 22h-41z"/><g fill="#071a1f"><circle cx="213" cy="193" r="23"/><circle cx="336" cy="193" r="23"/></g><g fill="#a5bfc0"><circle cx="213" cy="193" r="10"/><circle cx="336" cy="193" r="10"/></g></svg>
+      <div><h3>IoT accident detection system</h3>
+      <p>An Arduino-based system that gauges how severe a crash is. When it's serious, it automatically sends a message with the location to the nearest police station and a related contact.</p></div>
     </article>
     <article>
-      <h3>Automated car parking</h3>
-      <p>An entrance gate that opens for an arriving car only when a space is free, and stays closed when the car park is full.</p>
+      <svg class="park" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8fdccb" d="M0 0h400v220H0z"/><path fill="#5cbcab" d="M0 176h400v44H0z"/><rect x="52" y="34" width="70" height="70" rx="12" fill="#0b5d63"/><path fill="#fff" d="M74 88V50h16q15 0 15 13T90 76h-6v12zm10-20h5q6 0 6-5t-6-5h-5z"/><path fill="#071a1f" d="M82 104h10v72H82zM286 112h34v64h-34z"/><g class="gate"><path fill="#f2f8f7" d="M136 124h168v14H136z"/><path fill="#ff8f7d" d="M150 124h26v14h-26zM202 124h26v14h-26zM254 124h26v14h-26z"/></g><circle cx="303" cy="131" r="10" fill="#8fdccb"/></svg>
+      <div><h3>Automated car parking</h3>
+      <p>An entrance gate that opens for an arriving car only when a space is free, and stays closed when the car park is full.</p></div>
     </article>
     <article>
-      <h3>Apartment reservation system</h3>
-      <p>A booking application with separate admin and user portals, where people check apartment details and availability before they reserve.</p>
-      <a href="https://github.com/tiranisathsarani/E-Apartments" target="_blank" rel="noopener">E-Apartments on GitHub</a>
+      <svg class="flats" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#143840" d="M0 0h400v220H0z"/><circle cx="330" cy="50" r="22" fill="#f2f8f7"/><path fill="#0b5d63" d="M70 40h120v180H70z"/><path fill="#1d7a80" d="M190 84h130v136H190z"/><g fill="#071a1f"><path d="M90 62h28v28H90zM142 62h28v28h-28zM90 110h28v28H90zM142 110h28v28h-28zM90 158h28v28H90zM142 158h28v28h-28zM212 106h34v26h-34zM266 106h34v26h-34zM212 152h34v26h-34zM266 152h34v26h-34z"/></g><g class="lights" fill="#ffd9a0"><path d="M142 62h28v28h-28z"/><path d="M90 110h28v28H90z"/><path d="M266 106h34v26h-34z"/><path d="M212 152h34v26h-34z"/></g></svg>
+      <div><h3>Apartment reservation system</h3>
+      <p>A booking application with separate admin and user portals, where people check details and availability before they reserve.</p>
+      <a href="https://github.com/tiranisathsarani/E-Apartments" target="_blank" rel="noopener">E-Apartments on GitHub</a></div>
     </article>
-    <article>
-      <h3>Mobile automation with Appium</h3>
-      <p>Appium test code in Java, built with Maven.</p>
-      <a href="https://github.com/tiranisathsarani/AppiumTesting" target="_blank" rel="noopener">AppiumTesting on GitHub</a>
-    </article>
-    <article>
-      <h3>Web automation with Selenium</h3>
-      <p>Browser test code in Java, using Selenium and TestNG.</p>
-      <a href="https://github.com/tiranisathsarani/SeleniumAndTestNG" target="_blank" rel="noopener">SeleniumAndTestNG on GitHub</a>
-    </article>
+    <a class="repo" href="https://github.com/tiranisathsarani/AppiumTesting" target="_blank" rel="noopener"><h3>AppiumTesting</h3><span>Mobile test code in Java, built with Maven</span></a>
+    <a class="repo" href="https://github.com/tiranisathsarani/SeleniumAndTestNG" target="_blank" rel="noopener"><h3>SeleniumAndTestNG</h3><span>Browser test code in Java</span></a>
   </div>
 </section>
 
-<section class="writing band" id="writing" aria-labelledby="write-h">
+<section class="band" id="writing" aria-labelledby="write-h">
   <div class="split"><h2 id="write-h">Writing</h2><a href="https://tirani-sathsarani.blogspot.com/" target="_blank" rel="noopener">Read the blog</a></div>
   <div class="posts" id="posts"></div>
 </section>
 
 <section class="about band" id="about" aria-labelledby="about-h">
-  <img src="assets/img/tirani-photo.webp" alt="Tirani smiling, wearing a white dress with a blue leaf print" loading="lazy">
+  <img src="assets/img/tirani-photo.webp" width="760" height="944" alt="Tirani smiling, wearing a white dress with a blue leaf print" loading="lazy">
   <div>
     <h2 id="about-h">Qualifications and beyond</h2>
     <h3>Education</h3>
@@ -150,14 +154,19 @@
 </section>
 
 <section class="contact band" id="contact" aria-labelledby="contact-h">
-  <h2 id="contact-h">Have something that needs testing?</h2>
-  <p>Send me an email, or find me on LinkedIn.</p>
+  <h2 id="contact-h">Let's find your next bug first.</h2>
   <a class="mail" href="mailto:tiranisathsarani@gmail.com">tiranisathsarani<wbr>@gmail.com</a>
-  <p class="actions"><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/tirani-sathsarani" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/tiranisathsarani" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="actions"><button class="btn" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/tirani-sathsarani" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/tiranisathsarani" target="_blank" rel="noopener">GitHub</a></p>
 </section>
 </main>
 <footer class="band"><span>Tirani Sathsarani</span><span>Sri Lanka</span></footer>
-<noscript><p class="band">Turn on JavaScript to see the experience timeline, toolkit and interactive tests.</p></noscript>
-<script src="script.js"></script>
+
+<dialog id="palette" aria-label="Command menu">
+  <input id="q" type="text" placeholder="Where to, or what to do?" aria-label="Search commands" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmds">
+  <div id="cmds" role="listbox" aria-label="Commands"></div>
+</dialog>
+<noscript><p class="band">Turn on JavaScript to see the experience, toolkit and interactive tests.</p></noscript>
+<script src="script.js?v=3"></script>
+<script src="experience.js?v=3"></script>
 </body>
 </html>
